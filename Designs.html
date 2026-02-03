@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ball Maze Designs</title>
+<style>
+:root {
+  --bg: #f5f5f3;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #7a7a7a;
+  --accent: #a3b18a;
+  --blur-bg: rgba(255, 255, 255, 0.8);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.menu-btn {
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.nav-links {
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  background: var(--blur-bg);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  transition: top 0.4s ease;
+  z-index: 999;
+  padding-top: 60px;
+}
+
+.nav-links a {
+  display: block;
+  padding: 15px 0;
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.nav-links a:hover { background: #e0e0dc; }
+
+/* HERO */
+.hero {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.hero h1 { font-size: 3.5rem; margin: 0; }
+.hero p { font-size: 1.2rem; color: var(--muted); margin-top: 10px; }
+
+/* CONTENT */
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+
+.card:hover { transform: translateY(-5px) scale(1.02); }
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+/* PROCESS BUTTON */
+.process-btn {
+  display: block;
+  margin: 30px auto;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.process-btn:hover { background: #8fb77f; }
+
+/* PROCESS SECTION */
+#process {
+  display: none;
+  margin-top: 20px;
+}
+
+#process img {
+  width: 100%;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.5s ease;
+}
+
+/* BUY BUTTON */
+.buy-btn {
+  display: block;
+  margin: 30px auto;
+  background: #3a5a40;
+  color: white;
+  border: none;
+  padding: 16px 44px;
+  font-size: 1.1rem;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.buy-btn:hover { background: #344e41; }
+
+/* Fade-in animation */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>Ball Maze Designs</h2>
+  <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+</div>
+
+<div class="nav-links" id="nav-links">
+  <a href="idea.html">Home</a>
+  <a href="purchase.html">Buy Maze</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Ball Maze</h1>
+  <p>Handmade • Skill-based • €10 each</p>
+</div>
+
+<section>
+  <!-- Maze Designs -->
+  <div class="card fade">
+    <h2>Design 1</h2>
+    <img src="maze1.jpg" alt="Maze Design 1">
+    <p>Simple, compact maze for beginners.</p>
+  </div>
+
+  <div class="card fade">
+    <h2>Design 2</h2>
+    <img src="maze2.jpg" alt="Maze Design 2">
+    <p>Intermediate maze with a few tricky turns.</p>
+  </div>
+
+  <div class="card fade">
+    <h2>Design 3</h2>
+    <img src="maze3.jpg" alt="Maze Design 3">
+    <p>Advanced maze for challenge seekers.</p>
+  </div>
+
+  <!-- Process Button -->
+  <button class="process-btn" onclick="toggleProcess()">Show Process</button>
+
+  <!-- Process Images -->
+  <div id="process">
+    <img src="process1.jpg" alt="Process Step 1">
+    <img src="process2.jpg" alt="Process Step 2">
+    <img src="process3.jpg" alt="Process Step 3">
+  </div>
+
+  <!-- Buy Maze Button -->
+  <button class="buy-btn" onclick="window.location.href='purchase.html'">Buy Our Mazes</button>
+
+</section>
+
+<footer>
+  School Project • Your Name • 2026
+</footer>
+
+<script>
+/* ===== MENU TOGGLE ===== */
+function toggleMenu() {
+  const nav = document.getElementById("nav-links");
+  nav.style.top = (nav.style.top === "0px") ? "-100%" : "0px";
+}
+
+/* ===== FADE-IN ON SCROLL ===== */
+const fades = document.querySelectorAll(".fade");
+window.addEventListener("scroll", () => {
+  fades.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50) el.classList.add("show");
+  });
+});
+// Show visible fades on load
+fades.forEach(el => {
+  const rect = el.getBoundingClientRect();
+  if(rect.top < window.innerHeight) el.classList.add("show");
+});
+
+/* ===== PROCESS TOGGLE WITH ANIMATION ===== */
+function toggleProcess() {
+  const process = document.getElementById("process");
+  const images = process.querySelectorAll("img");
+  if(process.style.display === "block") {
+    images.forEach(img => img.style.opacity = 0);
+    setTimeout(() => { process.style.display = "none"; }, 500);
+  } else {
+    process.style.display = "block";
+    images.forEach((img, i) => {
+      setTimeout(() => { img.style.opacity = 1; }, i * 300);
+    });
+  }
+}
+</script>
+</body>
+</html>

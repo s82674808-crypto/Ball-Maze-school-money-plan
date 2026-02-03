@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ball Maze Project</title>
+<style>
+:root {
+  --bg: #f5f5f3;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #7a7a7a;
+  --accent: #a3b18a;
+  --blur-bg: rgba(255, 255, 255, 0.8);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.menu-btn {
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.nav-links {
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  background: var(--blur-bg);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  transition: top 0.4s ease;
+  z-index: 999;
+  padding-top: 60px;
+}
+
+.nav-links a {
+  display: block;
+  padding: 15px 0;
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.nav-links a:hover { background: #e0e0dc; }
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.hero.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero h1 { font-size: 4rem; font-weight: 600; }
+.hero p { color: var(--muted); font-size: 1.2rem; margin-top: 10px; }
+
+/* PARALLAX IMAGE */
+.parallax {
+  height: 80vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax img {
+  width: 100%;
+  height: 120%;
+  object-fit: contain;
+  position: absolute;
+  top: 0;
+  transform: translateY(0);
+  transition: transform 0.1s linear;
+}
+
+/* SECTIONS */
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 100px 25px;
+}
+
+/* Fade-in animation */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade.show { opacity: 1; transform: translateY(0); }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 45px;
+  margin-bottom: 60px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.stat {
+  background: #f0f0ed;
+  border-radius: 18px;
+  padding: 25px;
+  color: var(--muted);
+}
+
+.stat span {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #3a5a40;
+}
+
+/* Progress */
+.progress-bar {
+  height: 26px;
+  background: #e0e0dc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  text-align: center;
+  line-height: 26px;
+  font-weight: 500;
+  transition: width 1s ease;
+}
+
+/* CTA buttons */
+.cta { text-align: center; }
+.cta button {
+  background: #3a5a40;
+  color: white;
+  border: none;
+  padding: 16px 44px;
+  border-radius: 40px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s;
+}
+
+.cta button:hover { transform: translateY(-2px); background: #344e41; }
+
+/* Secondary button */
+.cta .secondary {
+  background: #7a7a7a;
+  margin-left: 15px;
+}
+.cta .secondary:hover { background: #5e5e5e; }
+
+footer { text-align: center; padding: 40px; color: var(--muted); }
+
+/* Sticky section */
+.sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 80px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>Ball Maze Project</h2>
+  <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+</div>
+
+<div class="nav-links" id="nav-links">
+  <a href="../Index.html">Home</a>
+  <a href="../Designs.html">Designs</a>
+  <a href="../index contact us.html">Buy Maze</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Ball Maze</h1>
+    <p>Handmade • Skill-based • €10 each</p>
+  </div>
+</div>
+
+<!-- PARALLAX IMAGE -->
+<div class="parallax">
+  <img src="../f05307ae-6ebe-4b76-a668-36a06d032254.png" id="parallax-img" alt="3D Ball Maze">
+</div>
+
+<section>
+
+  <div class="card fade sticky">
+    <h2>Project Goal</h2>
+    <p>Minimalist school project designing and selling calm, skill-based ball mazes.</p>
+    <p><strong>Sales goal:</strong> <span id="goal"></span></p>
+  </div>
+
+  <div class="card fade">
+    <h2>Sales Progress</h2>
+    <div class="stats">
+      <div class="stat">Sold<span id="sold"></span></div>
+      <div class="stat">Earned<span id="earned"></span></div>
+      <div class="stat">Remaining<span id="remaining"></span></div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <div class="cta fade">
+    <!-- Primary CTA -->
+    <button onclick="window.location.href='purchase.html'">Buy a Maze</button>
+    <!-- Secondary CTA -->
+    <button class="secondary" onclick="window.location.href='Designs.html'">See Our Designs</button>
+  </div>
+
+</section>
+
+<footer>
+  School Project • Your Name • 2026
+</footer>
+
+<script>
+/* ===== SETTINGS ===== */
+const SOLD = 12;
+const GOAL = 30;
+const PRICE = 10;
+
+/* Update stats */
+document.getElementById("sold").textContent = SOLD;
+document.getElementById("goal").textContent = GOAL;
+document.getElementById("earned").textContent = "€" + (SOLD * PRICE);
+document.getElementById("remaining").textContent = GOAL - SOLD;
+
+/* Progress bar calculation */
+const progress = document.getElementById("progress");
+const percent = Math.min((SOLD / GOAL) * 100, 100);
+
+/* ===== SHOW HERO IMMEDIATELY ===== */
+document.querySelector(".hero").classList.add("show");
+
+/* Scroll Animations for other elements */
+const fades = document.querySelectorAll(".fade:not(.hero)");
+const parallax = document.getElementById("parallax-img");
+
+window.addEventListener("scroll", () => {
+  const scrolled = window.scrollY;
+  parallax.style.transform = `translateY(${scrolled * 0.25}px)`;
+
+  fades.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100) el.classList.add("show");
+  });
+
+  const progressCard = document.querySelector(".progress-bar").getBoundingClientRect();
+  if(progressCard.top < window.innerHeight) {
+    progress.style.width = percent + "%";
+    progress.textContent = Math.round(percent) + "%";
+  }
+});
+
+/* ===== NAV MENU TOGGLE ===== */
+function toggleMenu() {
+  const nav = document.getElementById("nav-links");
+  nav.style.top = (nav.style.top === "0px") ? "-100%" : "0px";
+}
+</script>
+</body>
+</html>
